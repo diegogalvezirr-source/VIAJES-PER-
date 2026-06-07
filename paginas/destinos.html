@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinos - ViajesPeru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --rosa: #e91e8c; --rosa-oscuro: #b5006e; --negro: #0a0a0a; --blanco: #ffffff; --gris: #f5f5f5; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lato', sans-serif; color: var(--negro); }
+        header { background: var(--negro); position: sticky; top: 0; z-index: 1000; }
+        nav { padding: 0 60px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-family: 'Playfair Display', serif; color: white; font-size: 1.4rem; font-weight: 900; text-decoration: none; padding: 20px 0; }
+        .logo span { color: var(--rosa); }
+        nav ul { list-style: none; display: flex; gap: 5px; }
+        nav ul li a { color: white; text-decoration: none; padding: 24px 16px; display: block; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; }
+        nav ul li a:hover, nav ul li a.activo { color: var(--rosa); }
+        .hero-inner {
+            background: linear-gradient(135deg, rgba(10,10,10,0.8), rgba(26,10,20,0.7)),
+                        url('../imagenes/hero-destinos.jpg') center/cover no-repeat;
+            min-height: 40vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 60px 40px;
+        }
+        .hero-inner h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 4rem); color: white; font-weight: 900; }
+        .hero-inner h1 span { color: var(--rosa); }
+        .hero-inner p { color: rgba(255,255,255,0.7); margin-top: 14px; font-size: 1rem; }
+        main { padding: 80px 60px; }
+        .sec-titulo { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 900; margin-bottom: 10px; }
+        .sec-titulo span { color: var(--rosa); }
+        .linea { width: 55px; height: 4px; background: var(--rosa); margin-bottom: 44px; }
+        .grid-destinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-bottom: 60px; }
+        .destino { overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .destino:hover { transform: translateY(-5px); }
+        .destino img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.4s; }
+        .destino:hover img { transform: scale(1.04); }
+        .destino-info { padding: 22px; background: white; }
+        .destino-info h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 8px; }
+        .destino-info h3 { font-size: 0.78rem; color: var(--rosa); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+        .destino-info p { color: #666; font-size: 0.88rem; line-height: 1.7; }
+        .btn-volver { background: var(--negro); color: white; padding: 12px 32px; text-decoration: none; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; display: inline-block; transition: background 0.3s; margin-bottom: 40px; }
+        .btn-volver:hover { background: var(--rosa); }
+        footer { background: var(--negro); color: rgba(255,255,255,0.4); text-align: center; padding: 28px; font-size: 0.85rem; }
+        footer a { color: var(--rosa); text-decoration: none; }
+        @media(max-width: 768px) { nav { padding: 0 20px; flex-wrap: wrap; } nav ul { flex-wrap: wrap; } main { padding: 50px 22px; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="../index.html" class="logo">✈ Viajes<span>Peru</span></a>
+        <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../index.html#catalogo">Catálogo</a></li>
+            <li><a href="destinos.html" class="activo">Destinos</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="../index.html#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="hero-inner">
+    <div>
+        <h1>Nuestros <span>Destinos</span></h1>
+        <p>Descubre todos los lugares del mundo que te esperan</p>
+    </div>
+</div>
+
+<main>
+    <a href="../index.html" class="btn-volver">← Volver al Inicio</a>
+
+    <section>
+        <h2 class="sec-titulo">Destinos <span>Nacionales</span></h2>
+        <div class="linea"></div>
+        <div class="grid-destinos">
+            <article class="destino">
+                <img src="../imagenes/machu-picchu.jpg" alt="Ciudadela inca de Machu Picchu al amanecer entre montañas verdes y nubes, en la región de Cusco, Perú">
+                <div class="destino-info">
+                    <h3>Perú · Cusco</h3>
+                    <h2>Machu Picchu</h2>
+                    <p>La maravilla del mundo inca. Una experiencia única entre montañas sagradas, arquitectura milenaria y naturaleza exuberante.</p>
+                </div>
+            </article>
+            <article class="destino">
+                <img src="../imagenes/titicaca.jpg" alt="Botes tradicionales de totora en el Lago Titicaca al atardecer, con las islas flotantes de los Uros y el horizonte andino">
+                <div class="destino-info">
+                    <h3>Perú · Puno</h3>
+                    <h2>Lago Titicaca</h2>
+                    <p>El lago navegable más alto del mundo. Visita las islas flotantes de los Uros y sumérgete en la cultura ancestral andina.</p>
+                </div>
+            </article>
+            <article class="destino">
+                <img src="../imagenes/ruta-america-sur.jpg" alt="Valle del Colca en Arequipa, Perú, con terrazas agrícolas prehispánicas y el cañón más profundo del mundo al fondo">
+                <div class="destino-info">
+                    <h3>Perú · Arequipa</h3>
+                    <h2>Cañón del Colca</h2>
+                    <p>Uno de los cañones más profundos del mundo. Avistamiento de cóndores, terrazas prehispánicas y paisajes volcánicos.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="sec-titulo">Destinos <span>Internacionales</span></h2>
+        <div class="linea"></div>
+        <div class="grid-destinos">
+            <article class="destino">
+                <img src="../imagenes/paris.jpg" alt="Torre Eiffel de París al anochecer con sus luces encendidas, vista desde el Trocadero con el río Sena al fondo">
+                <div class="destino-info">
+                    <h3>Francia · Europa</h3>
+                    <h2>París</h2>
+                    <p>La ciudad del amor y la luz. Museos de clase mundial, gastronomía exquisita y la arquitectura más bella de Europa.</p>
+                </div>
+            </article>
+            <article class="destino">
+                <img src="../imagenes/japon.jpg" alt="Monte Fuji cubierto de nieve visto desde el lago Kawaguchiko en Japón, reflejado en las aguas al amanecer">
+                <div class="destino-info">
+                    <h3>Japón · Asia</h3>
+                    <h2>Japón</h2>
+                    <p>Tradición y modernidad en armonía. Templos milenarios, tecnología de vanguardia, gastronomía única y paisajes de ensueño.</p>
+                </div>
+            </article>
+            <article class="destino">
+                <img src="../imagenes/bali.jpg" alt="Templo Ulun Danu Beratan sobre el lago en Bali, Indonesia, con flores de loto y reflejos en el agua tranquila">
+                <div class="destino-info">
+                    <h3>Indonesia · Asia</h3>
+                    <h2>Bali</h2>
+                    <p>La isla de los dioses. Playas paradisíacas, templos hindúes, campos de arroz en terrazas y cultura espiritual única.</p>
+                </div>
+            </article>
+            <article class="destino">
+                <img src="../imagenes/kenia.jpg" alt="Jirafa y elefantes en la sabana africana del parque Amboseli en Kenia, con el Kilimanjaro nevado al fondo">
+                <div class="destino-info">
+                    <h3>Kenia · África</h3>
+                    <h2>Safari en África</h2>
+                    <p>La aventura definitiva. Observa en libertad a los Cinco Grandes en la reserva Masai Mara, el safari más espectacular del mundo.</p>
+                </div>
+            </article>
+            <article class="destino">
+                <img src="../imagenes/santorini.jpg" alt="Oia en Santorini, Grecia, con casas blancas y cúpulas azules sobre el acantilado al atardecer con vista al mar Egeo">
+                <div class="destino-info">
+                    <h3>Grecia · Europa</h3>
+                    <h2>Santorini</h2>
+                    <p>La joya del Mediterráneo. Casas blancas con cúpulas azules, atardeceres legendarios y una historia milenaria frente al mar Egeo.</p>
+                </div>
+            </article>
+            <article class="destino">
+                <img src="../imagenes/cancun.jpg" alt="Zona hotelera de Cancún en México con el mar Caribe turquesa y la playa de arena blanca bajo un cielo azul">
+                <div class="destino-info">
+                    <h3>México · Caribe</h3>
+                    <h2>Cancún</h2>
+                    <p>El Caribe mexicano te espera. Aguas turquesas, ruinas mayas, cenotes naturales y hoteles todo incluido de primer nivel.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 <a href="../index.html">ViajesPeru</a>. Todos los derechos reservados. Lima, Perú.</p>
+</footer>
+
+</body>
+</html>

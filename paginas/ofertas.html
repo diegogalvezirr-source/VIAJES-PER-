@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas Especiales - ViajesPeru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --rosa: #e91e8c; --rosa-oscuro: #b5006e; --negro: #0a0a0a; --blanco: #ffffff; --gris: #f5f5f5; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lato', sans-serif; color: var(--negro); }
+        header { background: var(--negro); position: sticky; top: 0; z-index: 1000; }
+        nav { padding: 0 60px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-family: 'Playfair Display', serif; color: white; font-size: 1.4rem; font-weight: 900; text-decoration: none; padding: 20px 0; }
+        .logo span { color: var(--rosa); }
+        nav ul { list-style: none; display: flex; gap: 5px; }
+        nav ul li a { color: white; text-decoration: none; padding: 24px 16px; display: block; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; }
+        nav ul li a:hover, nav ul li a.activo { color: var(--rosa); }
+        .hero-inner {
+            background: linear-gradient(135deg, rgba(10,10,10,0.82), rgba(181,0,110,0.55)),
+                        url('../imagenes/hero-ofertas.jpg') center/cover no-repeat;
+            min-height: 40vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 60px 40px;
+        }
+        .hero-inner h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 4rem); color: white; font-weight: 900; }
+        .hero-inner h1 span { color: #ffcce8; }
+        .hero-inner p { color: rgba(255,255,255,0.8); margin-top: 14px; font-size: 1rem; }
+        main { padding: 80px 60px; }
+        h2.sec-titulo { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 900; margin-bottom: 10px; }
+        h2.sec-titulo span { color: var(--rosa); }
+        .linea { width: 55px; height: 4px; background: var(--rosa); margin-bottom: 44px; }
+        .alerta-oferta { background: var(--rosa); color: white; padding: 16px 28px; text-align: center; font-weight: 700; font-size: 0.92rem; letter-spacing: 1px; margin-bottom: 48px; }
+        .grid-ofertas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+        .oferta-card { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+        .oferta-card:hover { transform: translateY(-6px); box-shadow: 0 10px 35px rgba(233,30,140,0.18); }
+        .oferta-card img { width: 100%; height: 210px; object-fit: cover; display: block; transition: transform 0.4s; }
+        .oferta-card:hover img { transform: scale(1.05); }
+        .descuento { position: absolute; top: 14px; left: 14px; background: var(--rosa); color: white; padding: 6px 14px; font-size: 1rem; font-weight: 900; }
+        .oferta-body { padding: 24px; }
+        .oferta-body h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 6px; }
+        .oferta-body h4 { font-size: 0.75rem; color: var(--rosa); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+        .oferta-body p { color: #666; font-size: 0.87rem; line-height: 1.7; margin-bottom: 16px; }
+        .precios { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+        .precio-nuevo { font-size: 1.5rem; font-weight: 900; color: var(--rosa); }
+        .precio-viejo { font-size: 0.9rem; color: #aaa; text-decoration: line-through; }
+        .btn { background: var(--rosa); color: white; padding: 11px 26px; border: none; font-family: 'Lato', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; display: inline-block; cursor: pointer; transition: background 0.3s; }
+        .btn:hover { background: var(--rosa-oscuro); }
+        .btn-volver { background: var(--negro); color: white; padding: 12px 32px; text-decoration: none; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; display: inline-block; transition: background 0.3s; margin-bottom: 40px; }
+        .btn-volver:hover { background: var(--rosa); }
+        footer { background: var(--negro); color: rgba(255,255,255,0.4); text-align: center; padding: 28px; font-size: 0.85rem; }
+        footer a { color: var(--rosa); text-decoration: none; }
+        @media(max-width: 768px) { nav { padding: 0 20px; flex-wrap: wrap; } nav ul { flex-wrap: wrap; } main { padding: 50px 22px; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="../index.html" class="logo">✈ Viajes<span>Peru</span></a>
+        <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../index.html#catalogo">Catálogo</a></li>
+            <li><a href="destinos.html">Destinos</a></li>
+            <li><a href="ofertas.html" class="activo">Ofertas</a></li>
+            <li><a href="../index.html#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="hero-inner">
+    <div>
+        <h1>Ofertas <span>Especiales</span></h1>
+        <p>Descuentos exclusivos por tiempo limitado — ¡No los dejes pasar!</p>
+    </div>
+</div>
+
+<main>
+    <a href="../index.html" class="btn-volver">← Volver al Inicio</a>
+    <div class="alerta-oferta">⚡ OFERTAS POR TIEMPO LIMITADO – RESERVA ANTES DEL 31 DE JULIO 2025 ⚡</div>
+
+    <section>
+        <h2 class="sec-titulo">Nuestras Mejores <span>Ofertas</span></h2>
+        <div class="linea"></div>
+        <div class="grid-ofertas">
+            <article class="oferta-card">
+                <img src="../imagenes/bali.jpg" alt="Templo de Pura Ulun Danu Bratan en el lago de Bali, Indonesia, rodeado de vegetación tropical y reflejos en el agua">
+                <div class="descuento">-30%</div>
+                <div class="oferta-body">
+                    <h4>Indonesia · Asia</h4>
+                    <h3>Bali, Indonesia</h3>
+                    <p>8 días en el paraíso. Templos hindúes, playas de arena negra, terrazas de arroz de Tegallalang y cultura balinesa auténtica.</p>
+                    <div class="precios">
+                        <span class="precio-nuevo">$890</span>
+                        <span class="precio-viejo">$1,270</span>
+                        <span style="font-size:0.8rem;color:#888;">/ persona</span>
+                    </div>
+                    <a href="../index.html#contacto" class="btn">Reservar Ahora</a>
+                </div>
+            </article>
+            <article class="oferta-card">
+                <img src="../imagenes/kenia.jpg" alt="Manada de elefantes con crías caminando en la sabana del Masai Mara en Kenia al atardecer dorado">
+                <div class="descuento">-25%</div>
+                <div class="oferta-body">
+                    <h4>Kenia · África</h4>
+                    <h3>Safari en Kenia</h3>
+                    <p>9 días de aventura africana. Los 5 grandes garantizados en la reserva Masai Mara, con lodge de lujo y guía experto.</p>
+                    <div class="precios">
+                        <span class="precio-nuevo">$2,100</span>
+                        <span class="precio-viejo">$2,800</span>
+                        <span style="font-size:0.8rem;color:#888;">/ persona</span>
+                    </div>
+                    <a href="../index.html#contacto" class="btn">Reservar Ahora</a>
+                </div>
+            </article>
+            <article class="oferta-card">
+                <img src="../imagenes/roma.jpg" alt="Coliseo Romano iluminado por la noche en Roma, Italia, con las ruinas del foro romano al fondo">
+                <div class="descuento">-20%</div>
+                <div class="oferta-body">
+                    <h4>Italia · Europa</h4>
+                    <h3>Roma Eterna</h3>
+                    <p>5 días en la ciudad eterna. Coliseo, Vaticano, Fontana di Trevi y la mejor gastronomía italiana.</p>
+                    <div class="precios">
+                        <span class="precio-nuevo">$1,040</span>
+                        <span class="precio-viejo">$1,300</span>
+                        <span style="font-size:0.8rem;color:#888;">/ persona</span>
+                    </div>
+                    <a href="../index.html#contacto" class="btn">Reservar Ahora</a>
+                </div>
+            </article>
+            <article class="oferta-card">
+                <img src="../imagenes/dubrovnik.jpg" alt="Isla de Dubrovnik en Croacia vista desde el mar Adriático con murallas medievales, tejados rojos y agua turquesa">
+                <div class="descuento">-15%</div>
+                <div class="oferta-body">
+                    <h4>Croacia · Europa</h4>
+                    <h3>Dubrovnik, Croacia</h3>
+                    <p>6 días en la perla del Adriático. Murallas medievales, casco histórico declarado Patrimonio de la Humanidad y mar cristalino.</p>
+                    <div class="precios">
+                        <span class="precio-nuevo">$1,190</span>
+                        <span class="precio-viejo">$1,400</span>
+                        <span style="font-size:0.8rem;color:#888;">/ persona</span>
+                    </div>
+                    <a href="../index.html#contacto" class="btn">Reservar Ahora</a>
+                </div>
+            </article>
+            <article class="oferta-card">
+                <img src="../imagenes/machu-picchu.jpg" alt="Machu Picchu al amanecer con rayos de luz dorada iluminando la ciudadela inca y las montañas nevadas de fondo en Cusco, Perú">
+                <div class="descuento">-10%</div>
+                <div class="oferta-body">
+                    <h4>Perú · Nacional</h4>
+                    <h3>Machu Picchu Premium</h3>
+                    <p>5 días con hotel boutique en Aguas Calientes, entrada al santuario al amanecer y tour exclusivo en tren panorámico Vistadome.</p>
+                    <div class="precios">
+                        <span class="precio-nuevo">$585</span>
+                        <span class="precio-viejo">$650</span>
+                        <span style="font-size:0.8rem;color:#888;">/ persona</span>
+                    </div>
+                    <a href="../index.html#contacto" class="btn">Reservar Ahora</a>
+                </div>
+            </article>
+            <article class="oferta-card">
+                <img src="../imagenes/ruta-escandinavia.jpg" alt="Auroras boreales verdes y moradas bailando sobre un fiordo nevado en Noruega con un reflejo en el agua oscura">
+                <div class="descuento">-18%</div>
+                <div class="oferta-body">
+                    <h4>Noruega · Europa</h4>
+                    <h3>Auroras Boreales</h3>
+                    <p>7 días en Noruega para observar las auroras boreales. Fiordos, cultura vikinga y paisajes árticos de ensueño.</p>
+                    <div class="precios">
+                        <span class="precio-nuevo">$1,640</span>
+                        <span class="precio-viejo">$2,000</span>
+                        <span style="font-size:0.8rem;color:#888;">/ persona</span>
+                    </div>
+                    <a href="../index.html#contacto" class="btn">Reservar Ahora</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 <a href="../index.html">ViajesPeru</a>. Todos los derechos reservados. Lima, Perú.</p>
+</footer>
+
+</body>
+</html>
